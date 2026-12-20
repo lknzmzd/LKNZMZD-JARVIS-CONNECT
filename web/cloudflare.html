@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare setup · JARVIS Connect</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="./"><img src="logo.svg" width="38" height="38" alt=""><span>JARVIS <b>Connect</b><small>LKNZMZD</small></span></a>
+  <div class="end"><a class="btn dark" href="./">Back to site @icon(arrow-up-right)</a></div>
+</div></header>
+<main class="doc wrap">
+  <div class="label">DEPLOYMENT GUIDE · V@version</div>
+  <h1>Cloudflare Pages</h1>
+  <p>Publish the connection website, Chrome package, demo and documentation from <a href="https://github.com/lknzmzd/LKNZMZD-JARVIS-CONNECT">lknzmzd/LKNZMZD-JARVIS-CONNECT</a>. JARVIS and Second Brain continue running on your own computer.</p>
+  <h2>1. Connect the repository</h2>
+  <p>In the <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Cloudflare dashboard</a>, open Workers &amp; Pages, choose Create application and continue to Pages. Choose the option to import a Git repository. Select GitHub and grant access to this repository. Select it and begin setup.</p>
+  <h2>2. Enter the build settings</h2>
+  <div class="settings">
+    <div><span>Project name</span><button class="copy" data-copy="lknzmzd-jarvis-connect">lknzmzd-jarvis-connect @icon(copy)</button></div>
+    <div><span>Production branch</span><strong>main</strong></div>
+    <div><span>Framework preset</span><strong>None</strong></div>
+    <div><span>Root directory</span><strong>Repository root · leave blank</strong></div>
+    <div><span>Build command</span><button class="copy" data-copy="npm run build:site">npm run build:site @icon(copy)</button></div>
+    <div><span>Build output directory</span><button class="copy" data-copy="dist/site">dist/site @icon(copy)</button></div>
+    <div><span>Node.js</span><strong>24 · pinned in .node-version</strong></div>
+    <div><span>Secrets and bindings</span><strong>None</strong></div>
+  </div>
+  <p>Choose <strong>Save and deploy</strong>. Wait for the production deployment to succeed and open its assigned URL. The expected host is <code>lknzmzd-jarvis-connect.pages.dev</code>. Future production builds follow pushes to main.</p>
+  <h2>3. Check the connection buttons</h2>
+  <ol>
+    <li>Visit the homepage, open the demo and explain the sample selection. Download the Chrome ZIP, extract it, then load the folder in Chrome’s Developer mode.</li>
+    <li>Verify the unpacked extension ID is <code>@id</code>. Open the production site in the same profile. Select <strong>Connect JARVIS</strong>. Chrome should show dashboard settings or ask for a toolbar click.</li>
+    <li>Sign in on your local dashboard. Use <strong>Link dashboard</strong> in the extension. Try the other two buttons and check that each opens its intended view.</li>
+    <li>Visit an ordinary article. Verify a selected passage opens for review. No AI request should start before you confirm it.</li>
+  </ol>
+  <h2>4. Optional custom domain</h2>
+  <p>Under the Pages project, add <code>jarvis-connect.lknzmzd.com</code> in Custom domains only if you control that hostname. Check existing DNS records before accepting changes. Wait for the domain and certificate to become active. Never point a public domain at the local dashboard.</p>
+  <p>The unpacked extension accepts launch requests only from the two exact HTTPS hosts above. For a different production hostname, edit <code>externally_connectable.matches</code> in <code>static/manifest.json</code>, update the tests and docs, rebuild, and reload the new Chrome package. Local files and preview subdomains display manual instructions.</p>
+  <h2>Maintenance</h2>
+  <p>For a failed update, select a previously successful production deployment and choose rollback. Revert the corresponding Git change before the next build. If the Chrome package changed, reinstall the matching version.</p>
+  <p>If deployment fails, check the selected branch, build log, Node version and output directory. Never add dashboard credentials or a Second Brain token to Cloudflare.</p>
+  <p>The separate Cloudflare ZIP is for a manual Direct Upload project. To keep GitHub deployments, use the Git integration above. Direct Upload projects require a new project to switch to Git integration.</p>
+  <h2>References</h2><p><a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Git integration</a> · <a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Custom domains</a> · <a href="https://developers.cloudflare.com/pages/configuration/headers/">HTTP headers</a> · <a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Direct Upload</a></p>
+</main><div id="status" role="status" hidden></div></body></html>

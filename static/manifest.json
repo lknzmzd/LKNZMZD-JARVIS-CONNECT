@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "name": "LKNZMZD JARVIS Connect",
+  "version": "0.2.0",
+  "description": "Review a page or selection, ask your local JARVIS dashboard, and save approved notes or tasks from the side panel.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Open JARVIS Connect"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "contextMenus"
+  ],
+  "optional_host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:8081; base-uri 'none'; form-action 'none'; frame-src 'none'"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyvz6Cu/ZE4UnFOMT4nhLjQj/oB7+/HpqGSBP+/Mdsc4IWl8RI7ISBmNQy9W1Kvi0xduCw43k0oA3biicmZ2VXLEmNOMh6N4QEX+8POeBLhdrCfFaSP+PhL4qWrQLmjM8L1wIo4Rx0AE2/drujtzG8O4vYDwO/ucB+bBhBGMKd6FQiJTNwudHbLG+/56ZGDhCzHj0U2T3+JUAOxHfz+bJ8pcOnKBW8ASAyf53VEGjmTj7zmFNnz0pvIkpbKZddV7qe7r9iM3hHBWQcKWO01GVS12U1/CuqW8EIa8Mj/eR7ReOcURbtoXlGpJU/otxGm1vQIRR/ZuekXuy+7k27KI4/wIDAQAB",
+  "externally_connectable": {
+    "matches": [
+      "https://lknzmzd-jarvis-connect.pages.dev/*",
+      "https://jarvis-connect.lknzmzd.com/*"
+    ]
+  }
+}

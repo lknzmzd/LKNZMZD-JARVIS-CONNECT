@@ -1,0 +1,24 @@
+name: Verify JARVIS Connect
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run package
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run test:site
+      - run: npm run test:extension
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-connect
+          path: release/*

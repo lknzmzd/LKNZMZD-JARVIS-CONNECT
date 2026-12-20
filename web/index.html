@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf9">
+  <meta name="description" content="Open JARVIS in Chrome. Ask about a page, save an answer to Second Brain or create a task after reviewing what you share.">
+  <title>JARVIS Connect · LKNZMZD</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+  <a class="brand" href="./" aria-label="JARVIS Connect home"><img src="logo.svg" width="38" height="38" alt=""><span>JARVIS <b>Connect</b><small>LKNZMZD</small></span></a>
+  <nav aria-label="Main"><a href="#connections">Connections</a><a href="#setup">Setup guide</a><a href="#privacy">Privacy</a></nav>
+  <div class="end"><a class="git" href="https://github.com/lknzmzd/LKNZMZD-JARVIS-CONNECT" aria-label="GitHub repository" title="GitHub repository" target="_blank" rel="noopener noreferrer">@icon(github)</a>
+    <a class="btn dark" href="downloads/@chrome" download>@icon(download) <span>Download<span class="wide"> ZIP</span></span></a>
+    <button id="menu" aria-label="Menu" aria-expanded="false">@icon(menu)</button>
+  </div>
+</div></header>
+<main id="main">
+<section class="hero">
+  <div class="wrap split">
+    <div class="intro">
+      <div class="eyebrow"><span class="chrome">@icon(chrome)</span>Chrome extension <i></i> v@version</div>
+      <h1>Your browser,<br>meet <em>JARVIS.</em></h1>
+      <p>Ask about the page you’re reading, save an answer to Second Brain or turn it into a task. All from one side panel.</p>
+      <div class="actions">
+        <button class="btn teal" data-open="chat">Open side panel @icon(arrow-up-right)</button>
+        <a class="btn light" href="demo.html">@icon(play) Try the demo</a>
+      </div>
+      <a class="hint" href="#setup">New here? <u>Install the extension</u> @icon(chevron-right)</a>
+    </div>
+    <div class="figure" aria-hidden="true">
+      <canvas id="art" width="1500" height="1260"></canvas>
+      <div class="sat web">@icon(globe)</div><div class="sat task">@icon(list-checks)</div><div class="sat brain">@icon(brain-circuit)</div>
+    </div>
+  </div>
+</section>
+<section class="wrap section" id="connections">
+  <div class="sectionHead"><h2>Connections</h2><span>@icon(lock-keyhole) No credentials on this site</span></div>
+  <div class="grid">
+    <article><div class="service jd"><img src="logo.svg" width="44" height="44" alt=""></div>
+      <h3>JARVIS</h3><p>Link your signed-in dashboard to ask questions with a local model or approve a cloud request.</p>
+      <button data-open="jarvis">Connect JARVIS @icon(arrow-up-right)</button>
+    </article>
+    <article><div class="service sb">@icon(brain-circuit)</div>
+      <h3>Second Brain</h3><p>Attach a note to a question or save a useful answer to the project you choose.</p>
+      <button data-open="brain">Link Second Brain @icon(arrow-up-right)</button>
+    </article>
+    <article><div class="service jt">@icon(list-checks)</div>
+      <h3>JARVIS Tasks</h3><p>Turn an idea into a reminder. Pick a deadline and priority before you save it.</p>
+      <button data-open="projects">Open projects @icon(arrow-up-right)</button>
+    </article>
+  </div>
+  <p class="helper">If Chrome asks you to open the extension manually, click its toolbar icon and choose Connections.</p>
+</section>
+<section class="guide" id="setup"><div class="wrap guideInner">
+  <div><div class="label">SETUP GUIDE</div><h2>From ZIP to<br>first question.</h2><p>Use desktop Chrome 116 or later. The local reader works without a JARVIS account.</p>
+    <a class="btn dark" href="downloads/@chrome" download>@icon(download) Download v@version</a></div>
+  <ol>
+    <li><div><h3>Load the extension</h3><p>Extract the ZIP. Open the extensions page, enable <strong>Developer mode</strong> and choose <strong>Load unpacked</strong>. Select the folder containing manifest.json.</p>
+      <button class="copy" data-copy="chrome://extensions" aria-label="Copy Chrome extensions address">chrome://extensions @icon(copy)</button></div></li>
+    <li><div><h3>Choose a connection</h3><p>With the dashboard running, sign in at <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener noreferrer">127.0.0.1:5000</a>. Leave that tab open. Choose <button data-open="jarvis" class="inline">Connect JARVIS</button> here, then approve <strong>Link dashboard</strong> inside the panel.</p></div></li>
+    <li><div><h3>Review a passage</h3><p>On an article, select a sentence and right-click <strong>Explain selection with JARVIS</strong>. Edit the excerpt and check the destination before sending.</p></div></li>
+  </ol>
+</div></section>
+<section class="wrap questions" id="privacy">
+  <div class="label">PRIVACY &amp; HELP</div>
+  <h2>Before you connect</h2>
+  <details><summary>What can this website access? @icon(plus)</summary><p>The buttons request a specific view from the installed extension. The site receives only a launch status. Your browsing text, operator, notes, models and tokens stay outside this website. The hosting provider receives normal web requests. This site uses no analytics or login forms.</p></details>
+  <details><summary>When does text leave my browser? @icon(plus)</summary><p>The local reader works in the panel. Local AI sends the reviewed prompt to your JARVIS dashboard. JARVIS Cloud forwards it to NVIDIA after approval. Saving a note or reminder sends the reviewed fields to your own service. Always check sensitive information before submitting.</p></details>
+  <details><summary>Where do I enter my Second Brain token? @icon(plus)</summary><p>Run <a href="https://github.com/lknzmzd/LKNZMZD-SECOND-BRAIN">Second Brain</a> at 127.0.0.1:8081. Choose <button data-open="brain" class="inline">Link Second Brain</button> and enter the token only in Chrome’s extension panel. Use <strong>Revoke local access</strong> to remove the optional loopback grant.</p></details>
+  <details><summary>Why can’t the website open Chrome’s panel? @icon(plus)</summary><p>Use the current unpacked build in the same Chrome profile. The buttons work on the two exact production hosts configured in the extension. On another domain, a preview URL or a local copy, use the toolbar icon and choose Connections manually. <a href="#setup">Review setup</a>.</p></details>
+  <details><summary>How do I host my own copy? @icon(plus)</summary><p>Follow the <a href="cloudflare.html">Cloudflare deployment guide</a>. It includes the build settings, the hostname list and checks for a successful release.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img src="logo.svg" width="29" height="29" alt="">JARVIS Connect</a><a href="cloudflare.html">Cloudflare guide</a><a href="https://github.com/lknzmzd/LKNZMZD-JARVIS-CONNECT">GitHub @icon(arrow-up-right)</a><a href="https://lknzmzd.xyz/">LKNZMZD @icon(arrow-up-right)</a></div></footer>
+<dialog id="fallback" aria-labelledby="modalTitle">
+  <button class="close" aria-label="Close dialog">@icon(x)</button><img src="logo.svg" width="44" height="44" alt="">
+  <h2 id="modalTitle">Open JARVIS Connect</h2><p id="reason"></p>
+  <div class="steps"><strong id="stepTitle">Next step</strong><p id="step"></p></div>
+  <a class="btn teal" href="downloads/@chrome" download>@icon(download) Download extension</a>
+  <a class="btn light" href="#setup">View setup guide</a>
+</dialog>
+<div id="status" role="status" hidden></div>
+</body></html>
