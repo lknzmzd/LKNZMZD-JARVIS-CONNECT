@@ -1,14 +1,16 @@
 # LKNZMZD JARVIS Connect
 
-**Chrome side panel · 0.2.0 · development preview**
+**Chrome side panel · 0.3.0 · development preview**
 
 Review text from the active page, ask JARVIS a question and choose whether to save the answer as a note or create a reminder. The extension ships without accounts, service credentials or a background page reader.
 
 ## Website and connection buttons
 
-[Deploy to Cloudflare Pages](docs/CLOUDFLARE.md) · [Integration and privacy](docs/INTEGRATION.md) · [Test plan](docs/TESTING.md)
+[Deploy to Cloudflare Workers](docs/CLOUDFLARE.md) · [Integration and privacy](docs/INTEGRATION.md) · [Test plan](docs/TESTING.md)
 
-Connect this repository to Cloudflare Pages on `main`, use `npm run build:site` and publish only `dist/site`. The output contains the homepage, setup guide, hosted demo and versioned Chrome ZIP. The website has no sign-in page and no server credentials.
+Connect this repository to **Cloudflare Workers Builds** on `main`. Use `npm run build:site` as the build command and `npm run deploy` as the deploy command. The root `wrangler.jsonc` publishes only `dist/site` as static assets. The website has no sign-in page and no server credentials.
+
+**Recommended website domain:** `https://jarvis-connect.lknzmzd.com` (after the custom domain is activated in Cloudflare). The assigned `workers.dev` URL is useful for the first deployment test.
 
 | Website control | What opens in the extension |
 | --- | --- |
@@ -19,7 +21,7 @@ Connect this repository to Cloudflare Pages on `main`, use `npm run build:site` 
 
 A website click requests the view. Chrome may require you to click the extension icon to finish opening it. All credentials, connection grants, answer approvals and saves are handled separately in the panel. Only the exact production origins in the manifest are enabled. Offline copies and preview URLs show manual instructions.
 
-If you used 0.1.0, disable the old unpacked copy and load 0.2.0. This release adds a stable unpacked ID for website messages. Keep only one copy active.
+If you used 0.1.0 or 0.2.0, disable the old unpacked copy and load 0.3.0. This release adds the Cloudflare Workers deployment configuration. Keep only one copy active.
 
 ## First run
 
@@ -92,4 +94,4 @@ npm run test:extension
 
 The package command builds the Chrome extension, website and demos, runs the type checker and unit tests, and writes four release files under `release/`. The GitHub Actions workflow also installs full Chromium for the browser checks. It assumes this source tree is at the repository root. To embed the companion in an existing project, place the source under `extensions/chrome/` and set the workflow working directory and lockfile path accordingly.
 
-Read [integration and privacy](docs/INTEGRATION.md) and [release checks](docs/TESTING.md) before distributing. This is a development preview. No Chrome Web Store listing is required for the unpacked build.
+Read [Cloudflare Workers deployment](docs/CLOUDFLARE.md), [integration and privacy](docs/INTEGRATION.md) and [release checks](docs/TESTING.md) before distributing. This is a development preview. No Chrome Web Store listing is required for the unpacked build.
