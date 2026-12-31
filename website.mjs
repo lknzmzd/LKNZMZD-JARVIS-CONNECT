@@ -29,7 +29,7 @@ export function website(prefix) {
     .slice(0, 32)
     .replace(/./g, (x) => String.fromCharCode(97 + parseInt(x, 16)))
   const hosts = m.externally_connectable.matches.map((p) => new URL(p).origin)
-  for (const name of ['site.js', 'site.css', 'index.html', 'cloudflare.html', '404.html', '_headers']) {
+  for (const name of ['site.js', 'site.css', 'index.html', 'cloudflare.html', '404.html', '_headers', 'robots.txt', 'sitemap.xml']) {
     let data = read('web/' + name, 'utf8')
       .replaceAll('@version', m.version)
       .replaceAll('@chrome', prefix + 'Chrome.zip')

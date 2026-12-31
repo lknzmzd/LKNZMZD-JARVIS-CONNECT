@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://connect.lknzmzd.com/sitemap.xml
